@@ -1,80 +1,89 @@
-# MarginNote Studio 扩展
+# MarginNote Studio Extensions
 
-[MarginNote Studio](https://marginnote.studio) 的 12 个扩展。每个扩展是一个 `.js` 文件，可以直接装，也可以照着改。
+Explore 12 single-file JavaScript extensions for [MarginNote Studio](https://marginnote.studio). Install one in Studio, adapt an example, or try it offline with the included checker.
 
-## 装一个
+[Browse the examples](#examples) · [Read the API contract](CONTRACT.md) · [Run the checker](#try-an-extension-offline)
 
-在 Studio 里点 ⋯ → 扩展… → 从文件安装…，选一个文件。Studio 会告诉你它能做什么，再问你装不装。
+## Install an extension
 
-改过的扩展，再选一次文件就是更新。想和原来的那个并存，把文件里的 `id` 换成你自己的，比如 `pg.my-title`。
+1. Open a `.js` file from the table below and download the raw file.
+2. In Studio, choose **⋯ → Extensions… → Install from a file…** and select the file.
+3. Review the requested permissions and confirm the installation. Installed extensions sync across devices on your account.
 
-这里大多数扩展 Studio 已经自带。再装一个 `id` 不同的，同名的按钮会出现两个。
+Studio already includes most of these extensions. Installing a revised file with the same manifest `id` updates the extension. To keep both versions, give your copy a unique ID such as `pg.my-title` and a distinct display name so you can tell the buttons apart.
 
-装好的扩展跟着你的账号到别的设备。
+## Examples
 
-## 有哪些
+Start with [Auto Title](auto-title.js) for the shortest example or [Tidy Comments](tidy-comments.js) to try an edit offline without AI.
 
-| 扩展 | 做什么 | 用 AI | 可以照着学 |
-|---|---|---|---|
-| [自动标题](auto-title.js) | 照摘录给没有标题的卡起一个短标题 | 是 | 最短的一个；新摘录时自己跑 |
-| [评论整理](tidy-comments.js) | 去掉重复评论，合成一条；把选中的一条评论放到最前 | 否 | 改一张卡；在一条评论上的按钮 |
-| [常用动作](handy-actions.js) | 合并卡片、复制成 Markdown、标成重点 | 否 | 几条命令放在一个文件里 |
-| [下一页没摘的](next-unmarked.js) | 跳到后面第一页还没有摘录的 | 否 | 文档上方的按钮；带她去某一页 |
-| [划词翻译](translate-words.js) | 选中的字译出来显示在旁边（中文译成英文，别的译成中文），或直接摘成卡、译文放背面 | 是 | 选中文字时的按钮；小窗口；自己写提示词 |
-| [查 DOI](doi-lookup.js) | 按卡上的 DOI 查出标题、作者、期刊、年份 | 否 | 联网问一个网站 |
-| [脑图智能配色](map-color.js) | 按层级或内容给卡片上色 | 是 | 一次改很多张卡 |
-| [配答案](match-answers.js) | 把答案册里的答案配到题目卡上 | 否 | 读书页、往书页里放东西；设置 |
-| [唱反调](devils-advocate.js) | 给卡片上的观点找反例、矛盾和盲区 | 是 | 右边一栏的窗口；先给她看再写 |
-| [跨书查证](cross-book-check.js) | 在学习集的书里找印证这张卡的原文 | 是 | 在几本书里找原文 |
-| [图找原文](picture-to-source.js) | 看懂卡上的图或手写，找到讲它的那段原文 | 是 | 把图片发给 AI |
-| [脑图推演](map-reasoning.js) | 往下推、还缺什么、分组、归纳 | 是 | 新卡挂到她的卡下面 |
+| Extension | What it does | Uses AI | What to look for in the code |
+| --- | --- | :---: | --- |
+| [Auto Title](auto-title.js) | Gives an untitled card a short title based on its excerpt. | Yes | Run a command automatically on a new excerpt. |
+| [Tidy Comments](tidy-comments.js) | Removes duplicates, merges comments, or moves a selected comment to the top. | No | Edit one card and add a command to a comment. |
+| [Handy Actions](handy-actions.js) | Merges cards, copies them as Markdown, or marks them as important. | No | Define multiple commands in one file. |
+| [Next Page Without an Excerpt](next-unmarked.js) | Jumps to the next page with no excerpts. | No | Add a document toolbar button and navigate to a page. |
+| [Translate Selected Words](translate-words.js) | Translates Chinese into English and other languages into Chinese. Shows the result beside the selection or on the back of a new card. | Yes | Use a text selection, a pop-up, and a custom prompt. |
+| [DOI Lookup](doi-lookup.js) | Retrieves the title, authors, journal, and year for a DOI on a card. | No | Query Crossref over the network. |
+| [Smart Map Colors](map-color.js) | Colors cards by topic or depth in the mind map. | Yes | Propose changes to many cards at once. |
+| [Match Answers](match-answers.js) | Matches entries in an answer key to question cards. | No | Read and annotate pages and configure settings. |
+| [Devil's Advocate](devils-advocate.js) | Finds counterexamples, contradictions, and blind spots in an argument. | Yes | Preview suggestions in a side panel before applying them. |
+| [Cross-Book Check](cross-book-check.js) | Finds passages in the study set that support a card's claim. | Yes | Search across multiple books. |
+| [Picture to Source](picture-to-source.js) | Finds the passage that explains an image or handwritten note on a card. | Yes | Send an image to an AI task. |
+| [Map Reasoning](map-reasoning.js) | Extends an argument, identifies gaps, groups cards, or draws conclusions. | Yes | Add child cards under an existing card. |
 
-## 写一个自己的
+## Build your own
 
-先读 [CONTRACT.md](CONTRACT.md)：扩展能读什么、能做什么，都写在里面。然后从上表里挑一个最像的，复制了改。
+Read [CONTRACT.md](CONTRACT.md) to see what an extension can read and do. Copy the closest example, change its manifest, and test it with the checker. If you use a coding assistant, give it this folder, including [AGENTS.md](AGENTS.md).
 
-约里写了的名字不会拿掉，也不会改意思，今天写的扩展以后照样能用。例外只有一处：约里标了 `[follows …]` 的 8 样能力，它们是 Studio 某个功能（回忆、按页拆卡、导入引用）的一部分，功能变了它们跟着变。这里的 12 个扩展都没有用到它们。
+Studio preserves the names and behavior defined in the contract. Eight operations marked `[follows …]` track specific Studio features and may change with them. They cover recall, splitting cards by page, and citation import. None of the 12 examples depend on those operations.
 
-脑图推演的分组和归纳用的是 Studio 自己的 AI 任务，文件里只有任务的名字，没有提示词。想换一种问法，就在扩展里自己写一段，写法见 CONTRACT.md。
+Map Reasoning uses Studio's built-in AI tasks for grouping and drawing conclusions. Its file references those tasks by name. To use a different prompt, define your own AI task as described in the contract.
 
-## 写完先试
+## Try an extension offline
 
-不用开 Studio，电脑上有 Node（20 或更新）就行。在这个文件夹里：
+Download or clone this repository and open a terminal in its root directory. The checker needs **Node.js 20 or later**. It runs without opening Studio or installing dependencies.
 
-```bash
-node check.mjs my-extension.js
+```sh
+node check.mjs tidy-comments.js
+node check.mjs --run tidy-comments.js
 ```
 
-看它能不能装：清单、权限、每一处 `ctx` 调用是不是约里有的。
+The first command checks the manifest, permissions, and calls to `ctx` against the contract. The second runs each command in Studio's sandbox on a copy of the [sample study set](sample.json). The report shows proposed edits, status messages, blocked operations, and errors. Your study sets stay untouched.
 
-```bash
-node check.mjs --run my-extension.js
+The sample contains 30 cards and eight source pages. The sample text and much of the checker output are in Chinese. Use `--json` for a structured report.
+
+| Option | Purpose |
+| --- | --- |
+| `node check.mjs --sample` | List sample cards and their IDs. |
+| `--cards sx-cue,sx-encode` | Select specific cards. |
+| `--select "forgetting curve"` | Supply selected text instead of the first sentence on the first page. |
+| `--command tidy` | Run only the command with this ID. |
+| `--again` | Run a command twice to check for duplicate edits. |
+| `--args '{"name":"value"}'` | Supply command options as JSON. |
+
+### Test an AI task
+
+The checker prints the task ID and input without contacting an AI service. To simulate an answer, save a JSON object keyed by task ID as `answers.json`. For example, this answer assigns color index 10 to the first card and 2 to the second.
+
+```json
+{
+  "colors": {
+    "principle": "Dark blue for the topic, light blue for its details",
+    "lines": ["1|10", "2|2"]
+  }
+}
 ```
 
-再把每条命令在样板卡片上试一遍，告诉你：哪张卡会改成什么、Studio 没放行什么和原因、它说了什么、哪一步出错。样板是 [sample.json](sample.json)，就是 Studio 里那份成品示例的 30 张卡和 8 页原文。用的沙箱和规则和 Studio 里是同一套，卡片不会真的被改。
-
-```bash
-node check.mjs --sample
-```
-
-列出样板里的卡。想换一张卡试，用 `--cards sx-cue,sx-encode`；选中文字时的命令默认拿样板第一页的第一句当作选中的字，想换用 `--select "遗忘曲线"`；只试一条命令，用 `--command <id>`；想看再点一次会怎样（「加过的不再加」这类要求），加 `--again`；命令有要填的选项，用 `--args '{"名字":"值"}'`；要给 AI 读结果，加 `--json`。
-
-**带 AI 的扩展**：试跑不调用 AI。它会告诉你每个任务要问什么；把答案写进一个 JSON 文件再跑一次：
-
-```bash
+```sh
 node check.mjs --run map-color.js --answers answers.json
 ```
 
-`answers.json` 的样子：`{ "任务id": { …这个任务声明的字段… } }`。同一个任务问几次、答案不同，就写成一列。
+Use the fields declared by each task. If a task runs more than once, supply an array of answers in call order.
 
-摘录、标记、带她去某一页、交给问 AI，这四样在试跑里会在样板上演一遍，结果写在报告里。
+The checker simulates excerpts, marks, page navigation, and handoffs to Ask AI. Test windows, automatic triggers, network requests, and operations marked `[follows …]` inside Studio.
 
-**试跑看不到的**，报告里会列出来，要装进 Studio 看：打开窗口的命令、自己运行的时刻、联网的请求、约里标了 `[follows …]` 的那几样能力。
+## License
 
-让 AI 帮你写扩展时，把这个文件夹整个给它。[AGENTS.md](AGENTS.md) 里有给它的几行话：先读约，照一个例子改，写完用 `node check.mjs --run` 试，改到没有 ✗ 为止。
+The examples and contract are available under the [MIT License](LICENSE).
 
-## 许可
-
-MIT，见 [LICENSE](LICENSE)。
-
-`check.mjs` 是从 Studio 的代码打包出来的，版权归 MarginNote，可以免费用来检查和试跑扩展，不在 MIT 之内。它带的开源库的许可写在文件末尾。
+**`check.mjs` is distributed separately from the MIT-licensed code.** It is a bundled part of Studio, copyright MarginNote. You may use it free of charge to check and test extensions. The end of the file contains notices for the open-source libraries it includes.
