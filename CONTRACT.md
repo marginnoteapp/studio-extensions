@@ -26,7 +26,7 @@ not there for it; what it needs of one, she puts into this one.
 1. THE FILE. One plain JS file, no imports:
 
      export const manifest = {
-       id: "pg.my-thing", name: "…", version: "0.1", api: 1,
+       id: "pg.my-thing", name: "…", version: "0.1", api: 2,
        permissions: ["read:map", "apply:cards"],
        calls: ["studio.go"],            // only what it has Studio run (section 4): here, beside `contributes`, never inside it
        badge: { cardMeta: "seen" },     // only to show a mark of its own on cards (section 3): here too, never inside `contributes`
@@ -50,11 +50,12 @@ not there for it; what it needs of one, she puts into this one.
    may be ticked). A name that is not one of them (a `default`, a `shortcut`, an `event`), or one in the wrong place,
    is said by name when the file is installed, and the file is not kept.
 
-   THE NUMBER OF THIS PAGE is `api: 1`; a file carries the one it was written by (left out: 1). The number goes up when
+   THE NUMBER OF THIS PAGE is `api: 2`; a file carries the one it was written by (left out: 1). The number goes up when
    the page gains names. No name is taken off it or given another meaning, so a file goes on working in every later
    Studio; one older than the file says that Studio is to be updated, and does not run it. Not promised: how a change
    lands (section 3: she may be asked about more), where a button is, how a window's frame looks, and the abilities
    of Studio's that follow a feature of its own (section 4).
+   Number 2 added `newCard` (section 3: what a new card has, made with it); a file that uses it carries `api: 2`.
 
    EVERY `ctx` METHOD ANSWERS WITH A PROMISE in an installed extension, the reads too (`await ctx.read.card(id)`,
    `await ctx.read.state()`), also where the types below show a plain value. Not awaited, it is not the card.
@@ -165,19 +166,24 @@ not there for it; what it needs of one, she puts into this one.
 
      await ctx.apply.card(cardId, { title?, color?, fill?, collapsed?, layout?, width?, link?, unlink?,
                                      comment?, back?, comments?, excerpt?, part?, child?, sibling?, summary?, with?,
-                                     source?, moveUnder?, mergeInto?, delete? })
+                                     newCard?, source?, moveUnder?, mergeInto?, delete? })
 
    EVERY WORD IS A STRING: `title`, `comment`, `back`, `excerpt`, `child`, `sibling`, `summary` are plain strings. A value of the wrong kind or out of range, and a name this page does not give, throw, naming it:
    nothing is passed over. The answer is `true` when it landed (the new
    card's id when it made one), `false` when nothing changed (it was so already, or she said no).
    A NEW CARD, one a call, as her hand makes them (other names in the same call are written on `cardId`, HER card, not on
-   the new one: to write on the new card, a second call on the id this one answers):
+   the new one: what the new card has goes in `newCard`, below):
      child: 'title'     under `cardId` (several lines are an outline: indented lines go under)
      sibling: 'title'   after `cardId`, at its level
      summary: 'title', with: [otherIds]
                         MN's summary card (概要) over `cardId` and those cards: at their level, bracketing them.
                         Where MN makes none (they are not under one parent, or are at the top of the map) the card
                         is added after `cardId` and linked to each of the others instead.
+     newCard: { comments?: ['words', { kind: 'image', dataUrl }], back?: 'its folded back', color?: 0–15 }
+                        WHAT THE NEW CARD HAS besides its title, made with it in one step: `comments` in order, written
+                        as HER COMMENTS below are (words, a new picture, one handed over from another card). All of it
+                        is checked before the card is made: a picture too large or words too long, and the call throws
+                        with NO card made, never an empty one. With a one-line `child`, `sibling`, `summary` or `source`.
      source: { page, quote, bookmd5? }
                         an EXCERPT of a document under `cardId`, as she makes one: tied to those words on that page, so a
                         click on the card takes her there. By itself, or with a one-line `child` / `sibling` as its title.
@@ -217,7 +223,7 @@ not there for it; what it needs of one, she puts into this one.
      One left out is gone, a picture too (an empty list: every text comment; on a card without any, what else it has). A picture, handwriting or a recording may be handed to another card of the
      study set the same way: first `apply.card(otherId, { comments: [...otherCard.comments, c] })`, then this card's
      list without it. A merged card or an MN comment stays on its own card, and besides a new picture none can be made up: one that was not read is refused by name.
-     A comment made into a card of its own is `child` with its words (or its picture handed to the new card), then this list without it.
+     A comment made into a card of its own is `child` with its words (or `newCard: { comments: [c] }` for its picture), then this list without it.
    A PART OF A CARD is named by a small heading in its text comments, as MN users write them: a line that begins
    with 【答案】 opens the part 答案, which runs to the next such line or the end of that comment. A card has no
    fields beyond this. `ctx.read.parts(cardId)` → [{ label, text }]; `part: { label, text }` in apply.card rewrites
